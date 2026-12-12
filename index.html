@@ -1,131 +1,52 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Equinox | Market Analytics</title>
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="style.css" />
-  </head>
-  <body>
-    <nav class="topbar">
-      <div class="logo">
-        <i class="fa-solid fa-chart-line"></i> EQUINOX<span>.sys</span>
-      </div>
-      <div class="top-menu">
-        <a href="#" class="active">Markets</a>
-        <a href="#">Prop Firm Challenge</a>
-        <a href="#">Cloud Mining ROI</a>
-      </div>
-      <div class="user-status">
-        <div class="ping"><span class="pulse"></span> Live Feed (24ms)</div>
-        <div class="avatar">NMA</div>
-      </div>
-    </nav>
-
-    <div class="dashboard-container">
-      <aside class="market-watch">
-        <div class="panel-header">
-          <h3>Watchlist</h3>
-          <i class="fa-solid fa-plus"></i>
-        </div>
-        <ul class="asset-list">
-          <li class="asset-item active">
-            <div class="asset-info">
-              <h4>XAUUSD</h4>
-              <p>Gold / US Dollar</p>
-            </div>
-            <div class="asset-price up">
-              <h4>2,345.50</h4>
-              <p>+0.45% <i class="fa-solid fa-arrow-trend-up"></i></p>
-            </div>
-          </li>
-          <li class="asset-item">
-            <div class="asset-info">
-              <h4>BTCUSD</h4>
-              <p>Bitcoin</p>
-            </div>
-            <div class="asset-price up">
-              <h4>71,200.00</h4>
-              <p>+1.20% <i class="fa-solid fa-arrow-trend-up"></i></p>
-            </div>
-          </li>
-          <li class="asset-item">
-            <div class="asset-info">
-              <h4>EURUSD</h4>
-              <p>Euro / US Dollar</p>
-            </div>
-            <div class="asset-price down">
-              <h4>1.0842</h4>
-              <p>-0.12% <i class="fa-solid fa-arrow-trend-down"></i></p>
-            </div>
-          </li>
-        </ul>
-      </aside>
-
-      <main class="chart-area">
-        <div class="chart-header">
-          <div class="chart-title">
-            <h2>XAUUSD <span>(1H Timeframe)</span></h2>
-          </div>
-          <div class="chart-tools">
-            <button><i class="fa-solid fa-clock"></i> 1H</button>
-            <button><i class="fa-solid fa-chart-candlestick"></i></button>
-            <button>
-              <i class="fa-solid fa-magnifying-glass-chart"></i> Indicators
-            </button>
-          </div>
-        </div>
-
-        <div class="chart-wrapper">
-          <canvas id="marketChart"></canvas>
-        </div>
-      </main>
-
-      <aside class="risk-panel">
-        <div class="panel-header">
-          <h3>Risk Management</h3>
-        </div>
-
-        <div class="risk-card">
-          <div class="card-title">Daily Drawdown Limit</div>
-          <div class="progress-bar">
-            <div class="progress-fill safe" style="width: 25%"></div>
-          </div>
-          <div class="card-stats">
-            <span>-$1,250</span>
-            <span>Max: -$5,000</span>
-          </div>
-        </div>
-
-        <div class="risk-card">
-          <div class="card-title">MQL5 Bot Status (Gold_Scalper_v4)</div>
-          <div class="bot-status active">
-            <i class="fa-solid fa-robot"></i> Running (Auto-Trading ON)
-          </div>
-        </div>
-
-        <div class="order-execution">
-          <div class="lot-size">
-            <label>Lot Size</label>
-            <input type="number" value="1.00" step="0.01" />
-          </div>
-          <div class="order-buttons">
-            <button class="btn-sell">SELL<br /><span>2345.10</span></button>
-            <button class="btn-buy">BUY<br /><span>2345.90</span></button>
-          </div>
-        </div>
-      </aside>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equinox Markets</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="dark">
+<header class="top">
+  <a class="back" href="https://4shman.github.io/New-Portofilio-/" data-i18n="back"></a>
+  <b class="logo display">EQUINOX</b>
+  <span class="feed"><i></i><span data-i18n="feed"></span></span>
+  <div class="lang"><button data-l="en">EN</button><button data-l="id">ID</button></div>
+</header>
+<div class="app">
+  <aside class="box"><h2 data-i18n="watchlist"></h2><ul id="wl"></ul></aside>
+  <section class="mid">
+    <div class="box">
+      <div class="row"><h2 id="sym"></h2><span class="muted"><span data-i18n="bid"></span> <b id="bid"></b> · <span data-i18n="ask"></span> <b id="ask"></b></span></div>
+      <div class="chartbox"><canvas id="ch"></canvas></div>
     </div>
-
-    <script src="script.js"></script>
-  </body>
-</html>
+    <div class="box">
+      <h2 data-i18n="positions"></h2>
+      <table><thead><tr><th data-i18n="h_sym"></th><th data-i18n="h_side"></th><th data-i18n="lot"></th><th data-i18n="h_entry"></th><th data-i18n="h_pl"></th><th></th></tr></thead><tbody id="pos"></tbody></table>
+      <p id="nopos" class="muted" data-i18n="nopos"></p>
+    </div>
+  </section>
+  <aside class="side">
+    <div class="box">
+      <h2 data-i18n="account"></h2>
+      <dl><div><dt data-i18n="balance"></dt><dd id="bal"></dd></div><div><dt data-i18n="equity"></dt><dd id="eq"></dd></div><div><dt data-i18n="pnl"></dt><dd id="pnl"></dd></div></dl>
+      <p class="muted small" data-i18n="risk"></p>
+      <div class="meter"><i id="meter"></i></div>
+    </div>
+    <div class="box">
+      <h2 data-i18n="ticket"></h2>
+      <label class="muted small" data-i18n="lot"></label>
+      <input id="lot" type="number" value="0.10" min="0.01" step="0.01">
+      <div class="trade"><button class="btn sell" id="sell" data-i18n="sell"></button><button class="btn buy" id="buy" data-i18n="buy"></button></div>
+      <p class="muted small" data-i18n="note"></p>
+    </div>
+  </aside>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body></html>
